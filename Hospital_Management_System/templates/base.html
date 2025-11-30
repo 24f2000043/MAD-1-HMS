@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hospital Management System</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body class="bg-light">
+
+  <div class="container mt-4">
+    <!-- HEADER -->
+    <header class="mb-3">
+      <h1 class="text-center text-primary">🏥 Hospital Management System</h1>
+      <hr>
+    </header>
+
+    <!-- NAVBAR -->
+    {% if session.get('role') %}
+    <nav class="d-flex justify-content-end mb-3">
+      <a href="{{ url_for('logout') }}" class="btn btn-danger btn-sm">Logout</a>
+    </nav>
+    {% endif %}
+
+    <!-- PAGE CONTENT -->
+    {% block content %}
+      <p class="text-danger">
+        ⚠️ No content loaded. (This message should disappear when a page extends this base template.)
+      </p>
+    {% endblock %}
+
+    <!-- FOOTER -->
+    <footer class="text-center mt-4">
+      <hr>
+      <p class="text-muted">&copy; 2025 Hospital Management System</p>
+    </footer>
+  </div>
+
+</body>
+</html>

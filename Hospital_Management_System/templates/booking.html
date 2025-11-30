@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Book Appointment</h2>
+
+<form method="POST" class="card p-4 shadow-sm">
+
+    <label class="form-label">Choose Doctor</label>
+    <select name="doctor_id" class="form-select mb-3" required>
+        <option value="">Select a doctor</option>
+        {% for d in doctors %}
+        <option value="{{ d.id }}">{{ d.name }} ({{ d.specialization }})</option>
+        {% endfor %}
+    </select>
+
+    <label class="form-label">Date</label>
+    <input type="date" name="date" class="form-control mb-3" required>
+
+    <label class="form-label">Time</label>
+    <input type="time" name="time" class="form-control mb-3" required>
+
+    <button class="btn btn-primary w-100">Book Appointment</button>
+</form>
+
+{% endblock %}

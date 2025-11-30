@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card p-4 shadow-sm mx-auto" style="max-width: 400px;">
+  <h2 class="text-center mb-3">Login</h2>
+  <form method="POST">
+    <input type="email" name="email" placeholder="Email" required class="form-control mb-2">
+    <input type="password" name="password" placeholder="Password" required class="form-control mb-3">
+    <button class="btn btn-primary w-100">Login</button>
+  </form>
+  <p class="text-center mt-3">New user? <a href="{{ url_for('patient.register') }}">Register</a></p>
+</div>
+{% endblock %}

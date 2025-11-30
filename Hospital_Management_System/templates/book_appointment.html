@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Book Appointment</h2>
+
+{% if error %}
+<div class="alert alert-danger">{{ error }}</div>
+{% endif %}
+
+<form method="POST">
+  <!-- Select Doctor -->
+  <div class="mb-3">
+    <label>Select Doctor</label>
+    <select name="doctor_id" id="doctorDropdown" class="form-control" required onchange="updateSlots()">
+      <option value="">Choose Doctor</option>
+      {% for d in doctors %}
+      <option value="{{ d.id }}">{{ d.name }} ({{ d.specialization }})</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <!-- Slot Selection -->
+  <div class="mb-3">
+    <label>Select Time Slot</label>
+    <select name="slot_time" id="slotDropdown" class="form-control" required>
+      <option value="">Select a doctor first</option>
+    </select>
+  </div>
+
+  <button type="submit" class="btn btn-primary">Confirm Appointment</button>
+</form>
+
+<script>
+  const slots = {{ doctor_slots|tojson }};
+  function updateSlots() {
+    const doctorId = document.getElementById('doctorDropdown').value;
+    const slotDropdown = document.getElementById('slotDropdown');
+    slotDropdown.innerHTML = "";
+
+    if (!doctorId || !slots[doctorId]) {
+      slotDropdown.innerHTML = "<option value=''>No slots available</option>";
+      return;
+    }
+
+    slots[doctorId].forEach(s => {
+      const option = document.createElement("option");
+      option.value = s.start;
+      option.text = new Date(s.start).toLocaleString();
+      slotDropdown.add(option);
+    });
+  }
+</script>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>My Appointments</h2>
+
+<!-- Add this button -->
+<a href="{{ url_for('patient.book_appointment') }}" class="btn btn-primary mb-3">
+  Book New Appointment
+</a>
+
+<table class="table table-bordered">
+  <tr>
+    <th>ID</th>
+    <th>Doctor</th>
+    <th>Start Time</th>
+    <th>End Time</th>
+    <th>Status</th>
+    <th>Action</th>
+  </tr>
+
+  {% for a in appointments %}
+  <tr>
+    <td>{{ a.id }}</td>
+    <td>{{ a.doctor.name }}</td>
+    <td>{{ a.start_time }}</td>
+    <td>{{ a.end_time }}</td>
+    <td>{{ a.status }}</td>
+    <td>
+      {% if a.status != 'Completed' %}
+      <a href="{{ url_for('patient.cancel', appointment_id=a.id) }}" class="btn btn-danger btn-sm">
+        Cancel
+      </a>
+      {% else %}
+      Completed
+      {% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+
+  {% if appointments|length == 0 %}
+  <tr>
+    <td colspan="6" class="text-center">No appointments yet.</td>
+  </tr>
+  {% endif %}
+</table>
+{% endblock %}
